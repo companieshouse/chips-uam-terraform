@@ -7,10 +7,10 @@ echo '${ANSIBLE_INPUTS}' > /root/ansible_inputs.json
 /usr/local/bin/ansible-playbook /root/deployment.yml -e '@/root/ansible_inputs.json'
 
 #Install Java OpenJDK version 8
-yum -y install java-1.8.0-openjdk
+dnf -y install java-1.8.0-amazon-corretto
 
 #Install Xvfb
-yum -y install Xvfb
+dnf -y install Xvfb
 
 #UAM GUI
 mkdir /home/ec2-user/uam
