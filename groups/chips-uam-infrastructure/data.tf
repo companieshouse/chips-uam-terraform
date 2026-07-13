@@ -72,7 +72,7 @@ data "vault_generic_secret" "security_s3_buckets" {
 
 data "aws_ami" "chips_uam" {
   most_recent = true
-  owners      = [data.vault_generic_secret.account_ids.data["development"]]
+  owners      = [data.vault_generic_secret.account_ids.data["shared-services"]]
 
   filter {
     name = "name"
