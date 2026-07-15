@@ -16,6 +16,7 @@ environment = "staging"
 ec2_name       = "chips-uam"
 ec2_size       = "t3.large"
 retention_days = "backup14"
+ami_name       = "amzn2023-base-*"
 
 #Cloudwatch log groups
 chips_uam_logs = {
