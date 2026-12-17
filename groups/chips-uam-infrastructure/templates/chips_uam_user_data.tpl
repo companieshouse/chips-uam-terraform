@@ -1,7 +1,7 @@
 #!/bin/bash
 EC2_HOME=/home/ec2-user
 WEBSWING_DIST=webswing-2.5.5-distribution
-WEBSWING_SCRIPT=${EC2_HOME}/${WEBSWING_DIST}/webswing.sh
+WEBSWING_SCRIPT=$${EC2_HOME}/$${WEBSWING_DIST}/webswing.sh
 
 # Redirect the user-data output to the console logs
 exec > >(tee /var/log/user-data.log|logger -t user-data -s 2>/dev/console) 2>&1
@@ -17,8 +17,8 @@ dnf -y install java-1.8.0-amazon-corretto
 dnf -y install Xvfb
 
 #UAM GUI
-mkdir ${EC2_HOME}/uam
-pushd ${EC2_HOME}/uam
+mkdir $${EC2_HOME}/uam
+pushd $${EC2_HOME}/uam
 aws s3 cp s3://shared-services.eu-west-2.releases.ch.gov.uk/chips-user-admin-client/uam_gui-${UAM_GUI_VERSION}.zip .
 unzip uam_gui-${UAM_GUI_VERSION}.zip
 rm -rf uam_gui-${UAM_GUI_VERSION}.zip
@@ -29,14 +29,14 @@ aws ssm get-parameter --with-decryption --region ${REGION} --output text --query
 rm -rf master.txt
 
 #Webswing
-pushd ${EC2_HOME}
-aws s3 cp s3://shared-services.eu-west-2.resources.ch.gov.uk/chips/uam/${WEBSWING_DIST}.zip .
-unzip ${WEBSWING_DIST}.zip
-rm -rf ${WEBSWING_DIST}.zip
+pushd $${EC2_HOME}
+aws s3 cp s3://shared-services.eu-west-2.resources.ch.gov.uk/chips/uam/$${WEBSWING_DIST}.zip .
+unzip $${WEBSWING_DIST}.zip
+rm -rf $${WEBSWING_DIST}.zip
 
 #Relabel webswing.sh to allow systemd to execute under SELinux
-semanage fcontext -a -t bin_t ${WEBSWING_SCRIPT}
-restorecon -v ${WEBSWING_SCRIPT}
+semanage fcontext -a -t bin_t $${WEBSWING_SCRIPT}
+restorecon -v $${WEBSWING_SCRIPT}
 
 #Create a systemd script that will control the startup of webswing including automated restarts for reboots
 aws s3 cp s3://shared-services.eu-west-2.resources.ch.gov.uk/chips/uam/webswing.service /etc/systemd/system/
