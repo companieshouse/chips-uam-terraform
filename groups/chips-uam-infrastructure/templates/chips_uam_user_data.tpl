@@ -12,9 +12,12 @@ dnf -y install java-1.8.0-amazon-corretto
 #Install Xvfb
 dnf -y install Xvfb
 
+#Var for home dir
+HOME_DIR=/home/ec2-user
+
 #UAM GUI
-mkdir /home/ec2-user/uam
-pushd /home/ec2-user/uam
+mkdir ${HOME_DIR}/uam
+pushd ${HOME_DIR}/uam
 aws s3 cp s3://shared-services.eu-west-2.releases.ch.gov.uk/chips-user-admin-client/uam_gui-${UAM_GUI_VERSION}.zip .
 unzip uam_gui-${UAM_GUI_VERSION}.zip
 rm -rf uam_gui-${UAM_GUI_VERSION}.zip
@@ -25,10 +28,14 @@ aws ssm get-parameter --with-decryption --region ${REGION} --output text --query
 rm -rf master.txt
 
 #Webswing
-pushd /home/ec2-user
+pushd ${HOME_DIR}
 aws s3 cp s3://shared-services.eu-west-2.resources.ch.gov.uk/chips/uam/webswing-2.5.5-distribution.zip .
 unzip webswing-2.5.5-distribution.zip
 rm -rf webswing-2.5.5-distribution.zip
+
+#Relabel webswing.sh to allow systemd to execute under SELinux
+semanage fcontext -a -t bin_t ${HOME_DIR}/webswing-2.5.5-distribution/webswing.sh
+restorecon -v ${HOME_DIR}/webswing-2.5.5-distribution/webswing.sh
 
 #Create a systemd script that will control the startup of webswing including automated restarts for reboots
 aws s3 cp s3://shared-services.eu-west-2.resources.ch.gov.uk/chips/uam/webswing.service /etc/systemd/system/
