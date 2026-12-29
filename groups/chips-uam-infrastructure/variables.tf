@@ -99,7 +99,7 @@ variable "ec2_size" {
 
 variable "ami_name" {
   type        = string
-  default     = "amzn2-base-*"
+  default     = "amzn2023-base-*"
   description = "Name of the AMI to use in the Auto Scaling configuration for email servers"
 }
 
